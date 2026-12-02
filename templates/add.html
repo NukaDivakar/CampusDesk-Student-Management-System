@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Add Student | CampusDesk{% endblock %}
+{% block content %}
+<div class="form-heading"><a class="back-link" href="/">← Back to overview</a><span class="eyebrow">STUDENT DIRECTORY</span><h1>Add a <span>student</span></h1><p class="muted">Enter the details below to create a student record.</p></div>
+<form class="form-panel" method="post" action="/students/add">
+    <div class="form-section-title"><span>01</span><div><strong>Personal information</strong><small>Basic details about the student</small></div></div>
+    <div class="form-grid">
+        <label class="field full">Student name<input type="text" name="name" placeholder="e.g. Aisha Sharma" minlength="2" maxlength="80" required></label>
+        <label class="field">Age<input type="number" name="age" placeholder="e.g. 20" min="3" max="100" required></label>
+        <label class="field">Gender<select name="gender" required><option value="">Select gender</option><option>Female</option><option>Male</option><option>Prefer not to say</option></select></label>
+    </div>
+    <div class="form-section-title section-spaced"><span>02</span><div><strong>Academic information</strong><small>Course, marks and attendance</small></div></div>
+    <div class="form-grid">
+        <label class="field">Course<input type="text" name="course" placeholder="e.g. Computer Science" required></label>
+        <label class="field">Marks (out of 100)<input type="number" name="marks" placeholder="e.g. 85" min="0" max="100" required></label>
+        <label class="field">Attendance status<select name="status" required><option value="1">Present</option><option value="0">Absent</option></select></label>
+        <label class="field">Profile image URL <span class="optional">Optional</span><input type="url" name="image" placeholder="https://example.com/photo.jpg"></label>
+    </div>
+    <div class="form-actions"><a class="btn btn-outline" href="/">Cancel</a><button class="btn btn-primary" type="submit">Save student <span>→</span></button></div>
+</form>
+{% endblock %}

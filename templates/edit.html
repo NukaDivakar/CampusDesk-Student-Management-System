@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Edit Student | CampusDesk{% endblock %}
+{% block content %}
+<div class="form-heading"><a class="back-link" href="/students/{{ student['id'] }}">← Back to student</a><span class="eyebrow">STUDENT DIRECTORY</span><h1>Edit <span>student</span></h1><p class="muted">Update the record for {{ student['name'] }}.</p></div>
+<form class="form-panel" method="post" action="/students/edit/{{ student['id'] }}">
+    <div class="form-section-title"><span>01</span><div><strong>Personal information</strong><small>Update the student's basic details</small></div></div>
+    <div class="form-grid">
+        <label class="field full">Student name<input type="text" name="name" value="{{ student['name'] }}" minlength="2" maxlength="80" required></label>
+        <label class="field">Age<input type="number" name="age" value="{{ student['age'] }}" min="3" max="100" required></label>
+        <label class="field">Gender<select name="gender" required>
+            <option value="Female" {% if student['gender'] == 'Female' %}selected{% endif %}>Female</option>
+            <option value="Male" {% if student['gender'] == 'Male' %}selected{% endif %}>Male</option>
+            <option value="Prefer not to say" {% if student['gender'] == 'Prefer not to say' %}selected{% endif %}>Prefer not to say</option>
+        </select></label>
+    </div>
+    <div class="form-section-title section-spaced"><span>02</span><div><strong>Academic information</strong><small>Update course, marks and attendance</small></div></div>
+    <div class="form-grid">
+        <label class="field">Course<input type="text" name="course" value="{{ student['course'] }}" required></label>
+        <label class="field">Marks (out of 100)<input type="number" name="marks" value="{{ student['marks'] }}" min="0" max="100" required></label>
+        <label class="field">Attendance status<select name="status"><option value="1" {% if student['status'] == 1 %}selected{% endif %}>Present</option><option value="0" {% if student['status'] == 0 %}selected{% endif %}>Absent</option></select></label>
+        <label class="field">Profile image URL <span class="optional">Optional</span><input type="url" name="image" value="{{ student['image'] or '' }}" placeholder="https://example.com/photo.jpg"></label>
+    </div>
+    <div class="form-actions"><a class="btn btn-outline" href="/students/{{ student['id'] }}">Cancel</a><button class="btn btn-primary" type="submit">Save changes <span>→</span></button></div>
+</form>
+{% endblock %}

@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+{% block title %}Dashboard | CampusDesk{% endblock %}
+{% block content %}
+<section class="welcome-row">
+    <div>
+        <span class="eyebrow">YOUR CLASSROOM AT A GLANCE</span>
+        <h1>Student <span>Overview</span></h1>
+        <p class="muted">Manage student information, review performance and keep records up to date.</p>
+    </div>
+    <a class="btn btn-primary" href="/students/add"><span>＋</span> Add student</a>
+</section>
+
+<section class="stats-grid">
+    <article class="stat-card">
+        <div class="stat-icon purple">♧</div><div class="stat-label">TOTAL STUDENTS</div>
+        <div class="stat-value">{{ total }}</div><div class="stat-foot">Registered records</div>
+    </article>
+    <article class="stat-card">
+        <div class="stat-icon green">✓</div><div class="stat-label">PRESENT TODAY</div>
+        <div class="stat-value">{{ present }}</div><div class="stat-foot">Marked as present</div>
+    </article>
+    <article class="stat-card">
+        <div class="stat-icon orange">↗</div><div class="stat-label">AVERAGE MARKS</div>
+        <div class="stat-value">{{ average }}<small>/100</small></div><div class="stat-foot">Class performance</div>
+    </article>
+</section>
+
+<section class="panel">
+    <div class="panel-heading">
+        <div><h2>Student directory</h2><p class="muted">Browse and manage your student records.</p></div>
+        <span class="record-count">{{ students|length }} shown</span>
+    </div>
+    <form class="filter-bar" method="get" action="/">
+        <label class="search-box"><span>⌕</span><input type="search" name="search" value="{{ search }}" placeholder="Search by student name..."></label>
+        <select name="course" aria-label="Filter by course">
+            <option value="">All courses</option>
+            {% for item in courses %}
+            <option value="{{ item['course'] }}" {% if selected_course == item['course'] %}selected{% endif %}>{{ item['course'] }}</option>
+            {% endfor %}
+        </select>
+        <button class="btn btn-dark" type="submit">Apply filters</button>
+        {% if search or selected_course %}<a class="clear-link" href="/">Clear</a>{% endif %}
+    </form>
+
+    {% if students %}
+    <div class="table-wrap">
+        <table>
+            <thead><tr><th>STUDENT</th><th>COURSE</th><th>AGE</th><th>MARKS</th><th>ATTENDANCE</th><th>ACTIONS</th></tr></thead>
+            <tbody>
+            {% for student in students %}
+            <tr>
+                <td><div class="student-cell">
+                    {% if student['image'] %}<img class="student-avatar" src="{{ student['image'] }}" alt="">
+                    {% else %}<div class="student-avatar initials">{{ student['name'][:1]|upper }}</div>{% endif %}
+                    <div><strong>{{ student['name'] }}</strong><small>Student ID #{{ student['id'] }}</small></div>
+                </div></td>
+                <td>{{ student['course'] }}</td>
+                <td>{{ student['age'] }}</td>
+                <td><span class="marks">{{ student['marks'] }}<small>/100</small></span></td>
+                <td>{% if student['status'] == 1 %}<span class="status present">● Present</span>{% else %}<span class="status absent">● Absent</span>{% endif %}</td>
+                <td><div class="actions"><a href="/students/{{ student['id'] }}" title="View details">View</a><a href="/students/edit/{{ student['id'] }}" title="Edit student">Edit</a>
+                    <form method="post" action="/students/delete/{{ student['id'] }}" onsubmit="return confirm('Delete this student record?');"><button class="delete-link" type="submit">Delete</button></form>
+                </div></td>
+            </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <div class="empty-state"><div class="empty-icon">⌕</div><h3>No student records found</h3><p>Try changing your search, or add your first student.</p><a class="btn btn-primary" href="/students/add">Add a student</a></div>
+    {% endif %}
+</section>
+{% endblock %}

@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}{{ student['name'] }} | CampusDesk{% endblock %}
+{% block content %}
+<div class="form-heading"><a class="back-link" href="/">← Back to overview</a><span class="eyebrow">STUDENT PROFILE</span><h1>Student <span>details</span></h1><p class="muted">A quick look at this student's information.</p></div>
+<section class="profile-panel">
+    <div class="profile-top">
+        {% if student['image'] %}<img class="profile-avatar" src="{{ student['image'] }}" alt="{{ student['name'] }}">
+        {% else %}<div class="profile-avatar initials">{{ student['name'][:1]|upper }}</div>{% endif %}
+        <div><span class="eyebrow">STUDENT ID #{{ student['id'] }}</span><h2>{{ student['name'] }}</h2><p class="muted">{{ student['course'] }}</p>
+        {% if student['status'] == 1 %}<span class="status present">● Present</span>{% else %}<span class="status absent">● Absent</span>{% endif %}</div>
+    </div>
+    <div class="detail-grid">
+        <div><small>AGE</small><strong>{{ student['age'] }} years</strong></div>
+        <div><small>GENDER</small><strong>{{ student['gender'] }}</strong></div>
+        <div><small>COURSE</small><strong>{{ student['course'] }}</strong></div>
+        <div><small>MARKS</small><strong>{{ student['marks'] }} / 100</strong></div>
+    </div>
+    <div class="form-actions"><a class="btn btn-outline" href="/">Back</a><a class="btn btn-primary" href="/students/edit/{{ student['id'] }}">Edit student →</a></div>
+</section>
+{% endblock %}

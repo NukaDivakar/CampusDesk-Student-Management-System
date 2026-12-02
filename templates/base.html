@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}CampusDesk | Student Management{% endblock %}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', path='/style.css') }}">
+</head>
+<body>
+    <aside class="sidebar">
+        <a class="brand" href="/">
+            <span class="brand-mark">C</span>
+            <span>Campus<span class="brand-light">Desk</span><small>STUDENT PORTAL</small></span>
+        </a>
+        <div class="side-label">WORKSPACE</div>
+        <a class="nav-link active" href="/"><span>▦</span> Overview</a>
+        <a class="nav-link" href="/students/add"><span>＋</span> Add student</a>
+        <div class="sidebar-note">
+            <div class="note-icon">✦</div>
+            <strong>Learning made organised.</strong>
+            <p>A simple space to manage student records and track classroom progress.</p>
+        </div>
+        <div class="sidebar-footer"><span class="online-dot"></span> Local student workspace</div>
+    </aside>
+
+    <main class="main-area">
+        <header class="topbar">
+            <div><span class="eyebrow">STUDENT MANAGEMENT</span><div class="topbar-title">Workspace</div></div>
+            <a class="avatar" href="/" aria-label="Home">SD</a>
+        </header>
+        <div class="page-content">
+            {% block content %}{% endblock %}
+        </div>
+        <footer class="footer">CampusDesk <span>•</span> Student Management System</footer>
+    </main>
+</body>
+</html>
